@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تسجيل الحالات الغير منضبطة </title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- PWA / Mobile Capable -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="تسجيل الحالات">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="theme-color" content="#0f4c75">
+</head>
+
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-wrapper">
+        <div class="login-box">
+            <div class="official-header">
+                <h3>الأمانة العامة للعتبة الحسينية المقدسة</h3>
+                <h4>قسم حفظ النظام - شعبة الحائر الحسيني الشريف</h4>
+            </div>
+            <div class="login-logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h2>نظام تسجيل الحالات</h2>
+            </div>
+            <form id="login-form">
+                <div class="input-wrapper">
+                    <label for="username" class="input-label">اسم المستخدم</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+                    </div>
+                </div>
+                <div class="input-wrapper">
+                    <label for="password" class="input-label">كلمة المرور</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">
+                    تسجيل الدخول <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </form>
+            <p id="login-error" class="error-text"></p>
+            <div class="developer-credit">
+                <p>المطور: <span class="dev-name">علي عبد الأمير</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="app-container" style="display: none;">
+        <header class="main-header">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>لوحة التحكم الرئيسية</span>
+            </div>
+            <button class="btn btn-danger logout-btn" onclick="logout()">
+                تسجيل الخروج <i class="fa-solid fa-sign-out-alt"></i>
+            </button>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="welcome-banner">
+                <h2>الامانة العامة للعتبة الحسينية قسم حفظ النظام</h2>
+                <p>النظام المركزي لشعبة الحائر الحسيني الشريف </p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Cases Section Card -->
+                <div class="dashboard-card" onclick="navigateTo('cases')">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3>تنظيم الحالات</h3>
+                    <p>تسجيل ومتابعة الحالات الغير منضبطة</p>
+                    <div class="card-arrow">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </div>
+                </div>
+
+                <!-- Campaigns Section Card -->
+                <div class="dashboard-card" onclick="navigateTo('campaigns')">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3>تنظيم الحملات</h3>
+                    <p>إدارة الحملات والفعاليات</p>
+                    <div class="card-arrow">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </div>
+                </div>
+
+                <!-- Students Section Card -->
+                <div class="dashboard-card" onclick="navigateTo('students')">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3>تنظيم الطلاب</h3>
+                    <p>سجلات الطلاب والمتابعة</p>
+                    <div class="card-arrow">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cases Section (Existing App Content) -->
+    <div id="cases-section" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-right">
+                <button class="btn btn-secondary back-btn" onclick="returnToDashboard()">
+                    <i class="fa-solid fa-arrow-right"></i> الرئيسة
+                </button>
+                <div class="logo" style="margin-right: 15px;">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <span>تسجيل الحالات الغير منضبطة </span>
+                </div>
+            </div>
+            <button class="btn btn-danger logout-btn" onclick="logout()">
+                تسجيل الخروج <i class="fa-solid fa-sign-out-alt"></i>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Registration Form Section -->
+            <section class="form-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-user-plus"></i>تسجيل الحالة </h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="employeeForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="fullName">الاسم الكامل</label>
+                                    <input type="text" id="fullName" placeholder="أدخل الاسم الرباعي" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="country">الدولة</label>
+                                    <input type="text" id="country" placeholder="ادخل الدولة" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="recordingTime">وقت التسجيل</label>
+                                    <input type="time" id="recordingTime" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="registrationDate">تاريخ التسجيل</label>
+                                    <input type="date" id="registrationDate" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="caseType">نوع الحالة</label>
+                                    <select id="caseType" required>
+                                        <option value="" disabled selected>اختر نوع الحالة</option>
+                                        <option value="تسول">تسول</option>
+                                        <option value="مشاجرة">مشاجرة</option>
+                                        <option value="سرقة">سرقة</option>
+                                        <option value="حالة نفسية">حالة نفسية</option>
+                                        <option value="تجاوز">تجاوز</option>
+                                        <option value="مفقود">مفقود</option>
+                                        <option value="مقيم">مقيم</option>
+                                        <option value="هارب من ذويه">هارب من ذويه</option>
+                                        <option value="مختل عقليا">مختل عقليا</option>
+                                        <option value="أخرى">أخرى</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="muslamName">اسم المسلم</label>
+                                    <input type="text" id="muslamName" placeholder="اسم المسلم" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="receivingEntity">الجهة المستلمة</label>
+                                    <input type="text" id="receivingEntity" placeholder="الجهة المستلمة" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="receivingEntity">مكان العثور على الحالة </label></label>
+                                    <input type="text" id="discoveryLocation" placeholder="مكان العثور على الحالة "
+                                        required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="image">ارفاق صورة</label>
+                                    <input type="file" id="image" accept="image/*">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa-solid fa-save"></i> حفظ البيانات
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fa-solid fa-eraser"></i> مسح الحقول
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Table Section -->
+            <section class="table-section">
+                <div class="card">
+                    <div class="card-header table-header-flex">
+                        <h2><i class="fa-solid fa-list-check"></i> قائمة الحالات الغير منضبطة </h2>
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <input type="text" id="searchInput" placeholder="بحث...">
+                                <i class="fa-solid fa-search"></i>
+                            </div>
+                            <div class="action-buttons">
+                                <button onclick="printTable()" class="btn btn-secondary" title="طباعة">
+                                    <i class="fa-solid fa-print"></i> طباعة
+                                </button>
+                                <button onclick="generateDetailedPDF()" class="btn btn-secondary" title="حفظ تقرير PDF">
+                                    <i class="fa-solid fa-file-pdf"></i> حفظ PDF
+                                </button>
+                                <button onclick="openDeleteModal()" class="btn btn-danger" title="حذف الكل">
+                                    <i class="fa-solid fa-trash-can"></i> حذف الكل
+                                </button>
+                                <!-- Export/Import buttons removed as requested -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>الاسم</th>
+                                    <th>نوع الحالة</th>
+                                    <th>اسم المسلم</th>
+                                    <th>الجهة المستلمة</th>
+                                    <th>مكان العثور</th>
+                                    <th>الدولة</th>
+                                    <th>وقت التسجيل</th>
+                                    <th>تاريخ التسجيل</th>
+                                    <th>عرض التفاصيل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeeTableBody">
+                                <!-- Data will be inserted here by JS -->
+                                <tr class="empty-row">
+                                    <td colspan="8">لا توجد بيانات مسجلة حالياً</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Campaigns Section (Placeholder) -->
+    <div id="campaigns-section" class="app-container" style="display: none;">
+        <header class="main-header">
+            <div class="header-right">
+                <button class="btn btn-secondary back-btn" onclick="returnToDashboard()">
+                    <i class="fa-solid fa-arrow-right"></i> الرئيسة
+                </button>
+                <div class="logo" style="margin-right: 15px;">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>تنظيم الحملات</span>
+                </div>
+            </div>
+            <button class="btn btn-danger logout-btn" onclick="logout()">
+                تسجيل الخروج <i class="fa-solid fa-sign-out-alt"></i>
+            </button>
+        </header>
+        <main class="main-content">
+            <!-- Campaign Registration Form -->
+            <section class="form-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-bullhorn"></i> تسجيل حملة جديدة</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="campaignForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="campaignName">اسم الحملة</label>
+                                    <input type="text" id="campaignName" placeholder="أدخل اسم الحملة" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="campaignOwner">اسم صاحب الحملة</label>
+                                    <input type="text" id="campaignOwner" placeholder="أدخل اسم صاحب الحملة" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="campaignCountry">الدولة</label>
+                                    <input type="text" id="campaignCountry" placeholder="أدخل الدولة" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="campaignAddress">عنوان السكن</label>
+                                    <input type="text" id="campaignAddress" placeholder="أدخل عنوان السكن" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="campaignPhone">رقم الهاتف</label>
+                                    <input type="tel" id="campaignPhone" placeholder="أدخل رقم الهاتف" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="campaignCount">عدد الحملة</label>
+                                    <input type="number" id="campaignCount" placeholder="أدخل العدد" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="campaignOrganizer">اسم منظم الحملة</label>
+                                    <input type="text" id="campaignOrganizer" placeholder="أدخل اسم المنظم" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="campaignDay">اليوم</label>
+                                    <select id="campaignDay" required>
+                                        <option value="" disabled selected>اختر اليوم</option>
+                                        <option value="السبت">السبت</option>
+                                        <option value="الأحد">الأحد</option>
+                                        <option value="الاثنين">الاثنين</option>
+                                        <option value="الثلاثاء">الثلاثاء</option>
+                                        <option value="الأربعاء">الأربعاء</option>
+                                        <option value="الخميس">الخميس</option>
+                                        <option value="الجمعة">الجمعة</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="entryTime">وقت الدخول</label>
+                                    <input type="time" id="entryTime" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="exitTime">وقت الخروج</label>
+                                    <input type="time" id="exitTime" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="regDateGregorian">تاريخ التسجيل (ميلادي)</label>
+                                    <input type="date" id="regDateGregorian" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="regDateHijri">تاريخ التسجيل (هجري)</label>
+                                    <input type="text" id="regDateHijri" placeholder="أدخل التاريخ الهجري">
+                                </div>
+                                <div class="form-group">
+                                    <label for="passportImages">صور الجوازات</label>
+                                    <input type="file" id="passportImages" multiple accept="image/*">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa-solid fa-save"></i> حفظ الحملة
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fa-solid fa-eraser"></i> مسح الحقول
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Campaigns Table Section -->
+            <section class="table-section">
+                <div class="card">
+                    <div class="card-header table-header-flex">
+                        <h2><i class="fa-solid fa-list"></i> قائمة الحملات المسجلة</h2>
+                        <button class="btn btn-secondary" onclick="printCampaignsTable()">
+                            <i class="fa-solid fa-print"></i> طباعة القائمة
+                        </button>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>اسم الحملة</th>
+                                    <th>اسم المنظم</th>
+                                    <th>العدد</th>
+                                    <th>الدولة</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>اليوم</th>
+                                    <th>وقت الدخول</th>
+                                    <th>وقت الخروج</th>
+                                    <th>تفاصيل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="campaignsTableBody">
+                                <tr class="empty-row">
+                                    <td colspan="10">لا توجد حملات مسجلة حالياً</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Students Section (Placeholder) -->
+    <div id="students-section" class="app-container" style="display: none;">
+        <header class="main-header">
+            <div class="header-right">
+                <button class="btn btn-secondary back-btn" onclick="returnToDashboard()">
+                    <i class="fa-solid fa-arrow-right"></i> الرئيسة
+                </button>
+                <div class="logo" style="margin-right: 15px;">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>تنظيم الطلاب</span>
+                </div>
+            </div>
+            <button class="btn btn-danger logout-btn" onclick="logout()">
+                تسجيل الخروج <i class="fa-solid fa-sign-out-alt"></i>
+            </button>
+        </header>
+        <main class="main-content">
+            <div class="empty-state-container">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2>واجهة تنظيم الطلاب</h2>
+                <p>هذا القسم قيد الإنشاء حالياً.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Campaign Details Modal -->
+    <div id="campaignDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCampaignModal()">&times;</span>
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-bullhorn"></i> تواصيل الحملة</h2>
+            </div>
+            <div class="modal-body" id="campaignModalBody">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Authentication Modal -->
+    <div id="deleteAuthModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close-modal" onclick="closeDeleteModal()">&times;</span>
+            <div class="modal-header" style="background: var(--danger-color);">
+                <h2><i class="fa-solid fa-triangle-exclamation"></i> تأكيد الحذف النهائي</h2>
+            </div>
+            <div class="modal-body">
+                <p style="text-align: center; margin-bottom: 20px; color: #666;">
+                    هل أنت متأكد من رغبتك في حذف <strong>جميع السجلات</strong>؟<br>
+                    هذا الإجراء لا يمكن التراجع عنه.<br>
+                    يرجى إدخال بيانات المسؤول للتأكيد.
+                </p>
+                <form id="deleteAuthForm">
+                    <div class="form-group">
+                        <label for="delUsername">اسم المسؤول</label>
+                        <input type="text" id="delUsername" placeholder="اسم المستخدم" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="delPassword">كلمة المرور</label>
+                        <input type="password" id="delPassword" placeholder="كلمة المرور" required>
+                    </div>
+                    <div class="form-actions" style="justify-content: center; margin-top: 15px;">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fa-solid fa-trash"></i> تأكيد وحذف
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">
+                            إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-file-lines"></i> تفاصيل الحالة</h2>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
